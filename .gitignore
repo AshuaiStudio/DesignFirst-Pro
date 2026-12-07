@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# CAD temporary & lock files
+*.bak
+*.dwl
+*.dwl2
+*.sv$
+*.err
+native_*/
+prep_base_*/
+prep_probe_*/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

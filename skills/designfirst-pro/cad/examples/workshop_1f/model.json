@@ -1,0 +1,918 @@
+{
+  "schema_version": "edcad-0.1",
+  "project": {
+    "id": "OPT-ASM-2026",
+    "name": "精密光学传感器洁净装配车间（1F）",
+    "client": "某光电科技股份有限公司",
+    "stage": "design_confirm",
+    "revision": "A",
+    "status": "client_review",
+    "units": "mm",
+    "scope": "1F 光学模组千级洁净装配、原料拆包、成品发运、废耗材独立外运与洁净空调/空压机房预留方案确认",
+    "out_of_scope": [
+      "FFU 水力与冷负荷详算",
+      "防微振基础配筋详图",
+      "施工算量报价"
+    ],
+    "required_route_categories": [
+      "staff",
+      "material",
+      "product",
+      "waste",
+      "evacuation"
+    ]
+  },
+  "domain_profile": {
+    "industry": "精密光电传感器模组洁净制造（ISO 6 / 千级）",
+    "regulatory_bodies": [
+      "GB 50073 洁净厂房设计规范",
+      "GB 50472 电子工业洁净厂房设计规范"
+    ],
+    "key_hazards": [
+      "微米级颗粒污染光学镜面",
+      "静电击穿 CMOS 芯片",
+      "空压机震动干扰六轴主动对准台"
+    ],
+    "mep_strategy": "装配核心区采用 FFU+干盘管正压保护；空压真空与新风机组设于独立隔振机房 W-MEP"
+  },
+  "process_steps": [
+    {
+      "id": "PS-W01",
+      "kind": "main",
+      "name": "光学镜片六轴主动对准贴合与气密封装",
+      "rooms": [
+        "W-ASM"
+      ],
+      "note": "ISO 6 正压防尘防静电"
+    },
+    {
+      "id": "PS-W02",
+      "kind": "support",
+      "name": "人员防静电更衣风淋与镜片套件外清拆包",
+      "rooms": [
+        "W-LOCK",
+        "W-UNPACK"
+      ],
+      "note": "风淋吹淋除表面微粒"
+    },
+    {
+      "id": "PS-W03",
+      "kind": "storage",
+      "name": "成品模组防潮真空包装与栈板发运",
+      "rooms": [
+        "W-SHIP"
+      ],
+      "note": "独立发运间"
+    },
+    {
+      "id": "PS-W04",
+      "kind": "waste",
+      "name": "废UV胶管与无尘擦拭布独立收集外运",
+      "rooms": [
+        "W-SCRAP"
+      ],
+      "note": "全程独立出口直通装卸月台"
+    },
+    {
+      "id": "PS-W05",
+      "kind": "mep",
+      "name": "新风除湿空调与无油空压/真空隔振机房",
+      "rooms": [
+        "W-MEP"
+      ],
+      "note": "与精密对准间物理脱开防微振"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-OPT-BASE",
+      "type": "base_drawing",
+      "file": "inputs/workshop_1F_base.dwg",
+      "version": "V1",
+      "sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0",
+      "units": "mm",
+      "floor": "1F",
+      "read_status": "verified",
+      "verify_note": "副本实测首层地面荷载 5.0 kN/m²、厂房跨度 18000 mm 与结构图一致",
+      "source_tier": "T1"
+    }
+  ],
+  "roles": [
+    {
+      "id": "operator",
+      "name": "装配与机房技术员",
+      "kind": "person"
+    },
+    {
+      "id": "parts",
+      "name": "光学镜片与电路套件",
+      "kind": "item"
+    },
+    {
+      "id": "module",
+      "name": "成品传感器模组",
+      "kind": "item"
+    },
+    {
+      "id": "scrap",
+      "name": "废包材与UV胶耗材",
+      "kind": "item"
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z-ENTRY",
+      "name": "人员净化与风淋区",
+      "description": "换鞋、防静电更衣与风淋入区"
+    },
+    {
+      "id": "Z-CLEAN",
+      "name": "千级光学装配核心区",
+      "description": "光学对准贴合与封装测试"
+    },
+    {
+      "id": "Z-LOG",
+      "name": "物料拆包、发运与机电支撑区",
+      "description": "原料外清、成品打包、废料外运及隔振机房"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "EXT-S",
+      "name": "厂区南门（安全出口）",
+      "kind": "external",
+      "phase": "current",
+      "is_exit": true,
+      "allowed_roles": [
+        "*"
+      ]
+    },
+    {
+      "id": "EXT-E",
+      "name": "东侧装卸月台（外运出口）",
+      "kind": "external",
+      "phase": "current",
+      "is_exit": true,
+      "allowed_roles": [
+        "*"
+      ]
+    },
+    {
+      "id": "W-LOCK",
+      "name": "更衣与风淋缓冲间",
+      "zone": "Z-ENTRY",
+      "function": "防静电更衣与风淋",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "neutral",
+      "pressure_regime": 10,
+      "area_target": {
+        "value": 18.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "按每班 12 人测算"
+      },
+      "allowed_roles": [
+        "operator"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          3000,
+          1500
+        ],
+        "boundary": [
+          [
+            0,
+            0
+          ],
+          [
+            6000,
+            0
+          ],
+          [
+            6000,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ]
+      },
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "W-MEP",
+      "name": "新风空调与无油空压隔振机房",
+      "zone": "Z-LOG",
+      "function": "MAU新风除湿与真空空压站",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "neutral",
+      "pressure_regime": 0,
+      "area_target": {
+        "value": 12.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "按千级车间新风与气源测算预留"
+      },
+      "allowed_roles": [
+        "operator"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          8000,
+          1500
+        ],
+        "boundary": [
+          [
+            6000,
+            0
+          ],
+          [
+            10000,
+            0
+          ],
+          [
+            10000,
+            3000
+          ],
+          [
+            6000,
+            3000
+          ]
+        ]
+      },
+      "wall_type": "masonry_200"
+    },
+    {
+      "id": "W-ASM",
+      "name": "光学对准装配间",
+      "zone": "Z-CLEAN",
+      "function": "镜片贴合与气密封装",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "clean_product",
+      "pressure_regime": 25,
+      "area_target": {
+        "value": 60.0,
+        "unit": "m2",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "cleanliness": {
+        "value": "ISO 6",
+        "status": "tentative",
+        "note": "千级正压保护(+25Pa)"
+      },
+      "allowed_roles": [
+        "operator",
+        "parts",
+        "module",
+        "scrap"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          5000,
+          6000
+        ],
+        "boundary": [
+          [
+            0,
+            3000
+          ],
+          [
+            10000,
+            3000
+          ],
+          [
+            10000,
+            9000
+          ],
+          [
+            0,
+            9000
+          ]
+        ]
+      },
+      "wall_type": "panel_75"
+    },
+    {
+      "id": "W-UNPACK",
+      "name": "原料外清拆包间",
+      "zone": "Z-LOG",
+      "function": "去除外纸箱并擦拭入窗",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "neutral",
+      "pressure_regime": 5,
+      "area_target": {
+        "value": 18.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "含货架暂存"
+      },
+      "allowed_roles": [
+        "operator",
+        "parts"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          13000,
+          1500
+        ],
+        "boundary": [
+          [
+            10000,
+            0
+          ],
+          [
+            16000,
+            0
+          ],
+          [
+            16000,
+            3000
+          ],
+          [
+            11000,
+            3000
+          ],
+          [
+            11000,
+            3800
+          ],
+          [
+            10000,
+            3800
+          ]
+        ]
+      },
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "W-SHIP",
+      "name": "成品包装出货间",
+      "zone": "Z-LOG",
+      "function": "防潮真空包装与发运",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "neutral",
+      "pressure_regime": 5,
+      "area_target": {
+        "value": 18.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "含出货栈板位"
+      },
+      "allowed_roles": [
+        "operator",
+        "module"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          13000,
+          4500
+        ],
+        "boundary": [
+          [
+            10000,
+            3800
+          ],
+          [
+            11000,
+            3800
+          ],
+          [
+            11000,
+            3000
+          ],
+          [
+            16000,
+            3000
+          ],
+          [
+            16000,
+            6000
+          ],
+          [
+            10000,
+            6000
+          ]
+        ]
+      },
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "W-SCRAP",
+      "name": "废料收集独立外运间",
+      "zone": "Z-LOG",
+      "function": "废胶管与擦拭布独立收集直通月台",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "neutral",
+      "pressure_regime": -5,
+      "area_target": {
+        "value": 18.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "微负压排味，全程不与原料出货共道"
+      },
+      "allowed_roles": [
+        "operator",
+        "scrap"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          13000,
+          7500
+        ],
+        "boundary": [
+          [
+            10000,
+            6000
+          ],
+          [
+            16000,
+            6000
+          ],
+          [
+            16000,
+            9000
+          ],
+          [
+            10000,
+            9000
+          ]
+        ]
+      },
+      "wall_type": "panel_50"
+    }
+  ],
+  "openings": [
+    {
+      "id": "D-W01",
+      "type": "door",
+      "between": [
+        "EXT-S",
+        "W-LOCK"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1000,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          3000,
+          0
+        ],
+        "rotation": 0,
+        "swing_clear": 350
+      }
+    },
+    {
+      "id": "D-W02",
+      "type": "double_door",
+      "between": [
+        "W-LOCK",
+        "W-ASM"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1600,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "兼作大型六轴贴合机进场门(1400+150=1550mm)"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          3000,
+          3000
+        ],
+        "rotation": 0,
+        "swing_clear": 350
+      }
+    },
+    {
+      "id": "D-W-MEP",
+      "type": "double_door",
+      "between": [
+        "EXT-S",
+        "W-MEP"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1500,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          8000,
+          0
+        ],
+        "rotation": 0,
+        "swing_clear": 400
+      }
+    },
+    {
+      "id": "D-W03",
+      "type": "double_door",
+      "between": [
+        "EXT-E",
+        "W-UNPACK"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1500,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          16000,
+          1500
+        ],
+        "rotation": 90,
+        "swing_clear": 400
+      }
+    },
+    {
+      "id": "PB-W-IN",
+      "type": "passbox",
+      "between": [
+        "W-UNPACK",
+        "W-ASM"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 600,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "洁净传递窗"
+      },
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          10000,
+          3400
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "PB-W-OUT",
+      "type": "passbox",
+      "between": [
+        "W-ASM",
+        "W-SHIP"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 600,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "成品传递窗"
+      },
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          10000,
+          4500
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "D-W04",
+      "type": "double_door",
+      "between": [
+        "W-SHIP",
+        "EXT-E"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1500,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          16000,
+          4500
+        ],
+        "rotation": 90,
+        "swing_clear": 400
+      }
+    },
+    {
+      "id": "PB-W-SCRAP",
+      "type": "passbox",
+      "between": [
+        "W-ASM",
+        "W-SCRAP"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 600,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "排废单向窗"
+      },
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          10000,
+          7500
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "D-W05",
+      "type": "door",
+      "between": [
+        "W-SCRAP",
+        "EXT-E"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1000,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          16000,
+          7500
+        ],
+        "rotation": 90,
+        "swing_clear": 300
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "EQ-ALIGN-01",
+      "name": "六轴主动对准贴合机",
+      "room": "W-ASM",
+      "model_status": "confirmed",
+      "size_target": {
+        "value": {
+          "w": 1800,
+          "d": 1400,
+          "h": 1900
+        },
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-OPT-BASE"
+      },
+      "ship_size_mm": {
+        "w": 1800,
+        "d": 1400,
+        "h": 1900
+      },
+      "operating_weight_kg": 1100,
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          5000,
+          6500
+        ],
+        "rotation": 0
+      },
+      "delivery_exception": {
+        "condition": "须经厂商核实分模块进场尺寸、重量及组装条件，未确认前不可作为可进场结论",
+        "issue": "ISS-DELIVERY"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "RT-OP-01",
+      "category": "staff",
+      "roles": [
+        "operator"
+      ],
+      "scenario": "装配员风淋入区",
+      "nodes": [
+        "EXT-S",
+        "W-LOCK",
+        "W-ASM"
+      ],
+      "via": [
+        "D-W01",
+        "D-W02"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-OP-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-人员",
+          "insert": [
+            3000,
+            2000
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    {
+      "id": "RT-PART-01",
+      "category": "material",
+      "roles": [
+        "parts"
+      ],
+      "scenario": "光学套件拆包入窗",
+      "nodes": [
+        "EXT-E",
+        "W-UNPACK",
+        "W-ASM"
+      ],
+      "via": [
+        "D-W03",
+        "PB-W-IN"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-PART-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-物料",
+          "insert": [
+            12000,
+            1500
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "RT-MOD-01",
+      "category": "product",
+      "roles": [
+        "module"
+      ],
+      "scenario": "成品模组独立出货",
+      "nodes": [
+        "W-ASM",
+        "W-SHIP",
+        "EXT-E"
+      ],
+      "via": [
+        "PB-W-OUT",
+        "D-W04"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-MOD-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-物料",
+          "insert": [
+            12000,
+            4500
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "RT-SCRAP-01",
+      "category": "waste",
+      "roles": [
+        "scrap"
+      ],
+      "scenario": "废耗材经专用间直通月台，全程零共享段",
+      "nodes": [
+        "W-ASM",
+        "W-SCRAP",
+        "EXT-E"
+      ],
+      "via": [
+        "PB-W-SCRAP",
+        "D-W05"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-SCRAP-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-污物",
+          "insert": [
+            12000,
+            7500
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "RT-EVAC-W",
+      "category": "evacuation",
+      "roles": [
+        "operator"
+      ],
+      "scenario": "人员紧急疏散",
+      "nodes": [
+        "W-ASM",
+        "W-LOCK",
+        "EXT-S"
+      ],
+      "via": [
+        "D-W02",
+        "D-W01"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-EVAC-W-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-疏散",
+          "insert": [
+            2500,
+            1500
+          ],
+          "rotation": 270
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "issues": [
+    {
+      "id": "ISS-DELIVERY",
+      "type": "design",
+      "status": "open",
+      "title": "装配设备进场拆分方案待确认",
+      "objects": [
+        "EQ-ALIGN-01"
+      ],
+      "handling": "设备商提交运输拆分尺寸和装配顺序",
+      "close_condition": "项目负责人复核运输各段净宽、净高与转角",
+      "owner": "设备专业",
+      "blocks_gates": []
+    }
+  ],
+  "input_ledger": [
+    {
+      "id": "INP-W01",
+      "category": "核心装配需求",
+      "origin": "client_specified",
+      "status": "confirmed",
+      "source": "SRC-OPT-BASE",
+      "content": "1F 60 m² 千级光学传感器对准贴合车间"
+    },
+    {
+      "id": "INP-W02",
+      "category": "防微振隔振机房",
+      "origin": "engineer_derived",
+      "status": "tentative",
+      "content": "增设 12 m² 独立空压与新风隔振机房 W-MEP，与精密对准间物理脱开",
+      "basis_or_impact": "防止无油空压机微振传导影响六轴主动光学对准精度"
+    }
+  ],
+  "sizing_basis": {
+    "input_sha256": "5ce5ed8931b7d4438eff4b3f92279b391f565bb189f0df4425a1d32b7251646a",
+    "room_ids": [
+      "W-ASM"
+    ]
+  }
+}

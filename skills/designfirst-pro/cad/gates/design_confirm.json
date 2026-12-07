@@ -1,0 +1,64 @@
+{
+  "gate": "design_confirm",
+  "label": "方案设计·供客户确认",
+  "required_receipts": [
+    "validate_model",
+    "readback_dxf"
+  ],
+  "rules": {
+    "V01": "block",
+    "V02": "block",
+    "V03": "block",
+    "V04": "block",
+    "V05": "block",
+    "V06": "block",
+    "V07": "block",
+    "V08": "allow_review",
+    "V09": "allow_review",
+    "V10": "allow_review",
+    "V11": "allow_review",
+    "V12": "allow_review",
+    "V13": "block",
+    "V14": "block",
+    "V15": "block",
+    "V16": "allow_review",
+    "V17": "allow_review",
+    "V18": "allow_review",
+    "V19": "allow_review",
+    "R01": "block",
+    "R02": "block",
+    "R03": "block",
+    "R04": "allow_review",
+    "R05": "block",
+    "R06": "block",
+    "R07": "block",
+    "R08": "block",
+    "R09": "allow_review",
+    "R10": "block",
+    "V20": "block",
+    "V21": "block",
+    "R11": "block",
+    "R12": "block",
+    "R13": "block",
+    "R14": "block"
+  },
+  "required_files": [
+    "dwg",
+    "dxf",
+    "pdf"
+  ],
+  "required_signoffs": [
+    "G1",
+    "G2"
+  ],
+  "g2_must_bind_files": [
+    "pdf",
+    "dwg"
+  ],
+  "out_of_scope": [
+    "逐房间暖通冷热湿负荷精算与风管水力平衡（方案阶段已完成换气风量匡算与按档位机电预留）",
+    "给排水管径坡度与配电系统回路详图",
+    "结构楼板加固配筋详图（方案阶段已完成重设备荷载初筛）",
+    "施工节点详图、材料规格表与工程量报价清单"
+  ]
+}

@@ -1,0 +1,2288 @@
+{
+  "schema_version": "edcad-0.1",
+  "project": {
+    "id": "DEMO-LAB-2026",
+    "name": "示例：细胞与微生物检测实验室（3F）",
+    "client": "示例生物科技有限公司",
+    "stage": "design_confirm",
+    "tier": "L2",
+    "revision": "A",
+    "status": "client_review",
+    "units": "mm",
+    "scope": "3F 全链条工艺梳理、方案级定量测算与工艺平面方案设计（含细胞制备、菌群/闭管PCR、独立收样发运、原地灭活及本层空调纯水机房预留），供客户确认平面与工艺边界",
+    "out_of_scope": [
+      "逐房间暖通冷热湿负荷精算与风管水力平衡（本阶段已完成换气风量匡算与 M01 机房预留）",
+      "给排水管径坡度与配电回路系统详图",
+      "结构楼板加固配筋详图（本阶段已完成高压灭菌器荷载初筛预警）",
+      "施工节点详图与工程量清单报价"
+    ],
+    "required_route_categories": [
+      "staff",
+      "visitor",
+      "sample",
+      "material",
+      "product",
+      "waste",
+      "evacuation"
+    ]
+  },
+  "domain_profile": {
+    "industry": "细胞治疗制剂研发中试与临床微生物/实时荧光PCR分子检测",
+    "regulatory_bodies": [
+      "NMPA（细胞产品研发中试参考《药品生产质量管理规范》细胞治疗产品相关技术原则）",
+      "国家卫健委（分子检测参考 WS/T 230-2024 与 WS/T 442-2024）"
+    ],
+    "biosafety_level": "BSL-2（涉及潜在感染性临床样本前处理及活菌/扩增产物原地灭活）",
+    "key_hazards": [
+      "临床待检样本潜在生物活性气溶胶",
+      "高浓度 PCR 扩增产物核酸气溶胶倒灌导致假阳性",
+      "细胞核心区微生物与微粒外源污染",
+      "立式脉动真空灭菌器局部超重荷载（约 3.9 kN/m²）与排汽热湿负荷"
+    ],
+    "mep_strategy": "细胞区与分子检测区空调系统完全独立设置，严禁合用回风；本层左下侧紧邻管井预留 24 m² 综合空调与纯水/气瓶机房 M01，重型设备支承与楼板承载待结构专业复核"
+  },
+  "process_steps": [
+    {
+      "id": "PS-01",
+      "kind": "main",
+      "name": "外来生物样本交接、核对与冷藏暂存",
+      "rooms": [
+        "R-REC-EXT",
+        "C01"
+      ],
+      "note": "外来人员止于 R-REC-EXT，经电子互锁传递窗入 C01 拆包登记"
+    },
+    {
+      "id": "PS-02",
+      "kind": "main",
+      "name": "细胞分离、培养扩增与制剂分装",
+      "rooms": [
+        "C21",
+        "C22"
+      ],
+      "note": "C21 本期配置 2 台双人安全柜满足日产 4 批次需求，C22 为二期扩增预留"
+    },
+    {
+      "id": "PS-03",
+      "kind": "main",
+      "name": "闭管实时荧光 PCR 三区单向检测",
+      "rooms": [
+        "G13",
+        "G12",
+        "G15"
+      ],
+      "note": "试剂准备(+15Pa) → 样本制备(-5Pa) → 闭管扩增(-10Pa)，人员经 G20b 独立进退"
+    },
+    {
+      "id": "PS-04",
+      "kind": "qc",
+      "name": "细胞制剂成品核对、冷链包装与留样交接",
+      "rooms": [
+        "C23"
+      ],
+      "note": "独立于来样通道 C01，避免原料样本与放行成品交叉"
+    },
+    {
+      "id": "PS-05",
+      "kind": "support",
+      "name": "人员洁净更衣、气闸缓冲与耗材外清补给",
+      "rooms": [
+        "C11",
+        "G20b",
+        "SC-SVC"
+      ],
+      "note": "按同班 6 人测算配置 C11 更衣缓冲容量，洁净耗材经后勤走道与专用互锁窗入区"
+    },
+    {
+      "id": "PS-06",
+      "kind": "waste",
+      "name": "生物活性废物与扩增废管原地高压灭活暂存",
+      "rooms": [
+        "G18"
+      ],
+      "note": "配置立式脉动真空高压灭菌器原地灭活，双层密闭装箱后经后勤通道外运"
+    },
+    {
+      "id": "PS-07",
+      "kind": "mep",
+      "name": "净化空调机组（AHU）、纯化水制备与特气汇流排供应",
+      "rooms": [
+        "M01"
+      ],
+      "note": "客户原需求未提机房；经风量匡算（约 6428 m³/h）主动增补 24 m² 本层综合机房 M01"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-BASE-01",
+      "type": "base_drawing",
+      "source_tier": "T1",
+      "file": "inputs/demo_lab_3F_arch_base.dwg",
+      "version": "2026-11-23",
+      "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "units": "mm",
+      "floor": "3F",
+      "read_status": "verified",
+      "verify_note": "副本核对柱距 8400 mm、梁下净高 3100 mm、货梯门净宽 1400 mm、原办公楼板活荷载 2.5 kN/m²；采用相对外参保护 9978 个原图实体"
+    },
+    {
+      "id": "SRC-REQ-01",
+      "type": "client_doc",
+      "source_tier": "T1",
+      "file": "inputs/客户需求确认与设计启动清单_V0.1.docx",
+      "version": "V0.1",
+      "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+      "read_status": "verified"
+    },
+    {
+      "id": "SRC-KB-01",
+      "type": "kb_card",
+      "source_tier": "T1",
+      "file": "knowledge_base/verified/bio_cell_pcr_lab.json",
+      "version": "2026-11-25",
+      "read_status": "verified"
+    }
+  ],
+  "roles": [
+    {
+      "id": "staff",
+      "name": "内部授权实验人员",
+      "kind": "person"
+    },
+    {
+      "id": "visitor",
+      "name": "外来送样与参观人员",
+      "kind": "person"
+    },
+    {
+      "id": "maintenance",
+      "name": "设备与机房维保人员",
+      "kind": "person"
+    },
+    {
+      "id": "sample",
+      "name": "待检生物样本",
+      "kind": "item"
+    },
+    {
+      "id": "material",
+      "name": "洁净试剂与耗材",
+      "kind": "item"
+    },
+    {
+      "id": "product",
+      "name": "细胞制剂成品",
+      "kind": "item"
+    },
+    {
+      "id": "waste",
+      "name": "实验与生物废物",
+      "kind": "item"
+    },
+    {
+      "id": "equipment",
+      "name": "大型实验与机电设备",
+      "kind": "item"
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z-PUB",
+      "name": "门厅、中部参观与办公区",
+      "description": "接待、日常办公与视窗参观走廊"
+    },
+    {
+      "id": "Z-REC",
+      "name": "独立来样接收与成品发运区",
+      "description": "外来人员止于接收前室；来样验收（C01）与成品发运（C23）物理分开"
+    },
+    {
+      "id": "Z-CELL",
+      "name": "左侧细胞制备洁净区",
+      "description": "细胞制备核心间及更衣气闸缓冲，含二期预留扩增空间"
+    },
+    {
+      "id": "Z-MIC",
+      "name": "右侧菌群与闭管 PCR 检测区",
+      "description": "试剂准备、样本制备、闭管扩增及原地灭活暂存"
+    },
+    {
+      "id": "Z-SVC",
+      "name": "后勤服务与综合机电支撑区",
+      "description": "内部服务走道及专业增补的净化空调/纯水机房 M01"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "EXT-MAIN",
+      "name": "主出入口与客梯厅（安全出口1）",
+      "kind": "external",
+      "phase": "current",
+      "is_exit": true,
+      "allowed_roles": [
+        "*"
+      ]
+    },
+    {
+      "id": "EXT-SVC",
+      "name": "货梯厅与外运出口（安全出口2）",
+      "kind": "external",
+      "phase": "current",
+      "is_exit": true,
+      "allowed_roles": [
+        "staff",
+        "maintenance",
+        "material",
+        "product",
+        "waste",
+        "equipment"
+      ]
+    },
+    {
+      "id": "R-HALL",
+      "name": "门厅与中部参观廊",
+      "zone": "Z-PUB",
+      "function": "人员集散与视窗参观",
+      "kind": "corridor",
+      "phase": "current",
+      "hazard_class": "neutral",
+      "pressure_regime": 0,
+      "area_target": {
+        "value": 36.0,
+        "unit": "m2",
+        "status": "confirmed",
+        "source": "SRC-REQ-01"
+      },
+      "allowed_roles": [
+        "staff",
+        "visitor",
+        "maintenance",
+        "sample"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          6000,
+          2000
+        ],
+        "boundary": [
+          [
+            0,
+            500
+          ],
+          [
+            12000,
+            500
+          ],
+          [
+            12000,
+            3500
+          ],
+          [
+            0,
+            3500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "R-OFF",
+      "name": "上部综合办公区",
+      "zone": "Z-PUB",
+      "function": "实验数据处理与日常办公",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "neutral",
+      "pressure_regime": 0,
+      "area_target": {
+        "value": 24.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "按 6 人办公工位测算"
+      },
+      "allowed_roles": [
+        "staff",
+        "visitor"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          6000,
+          5500
+        ],
+        "boundary": [
+          [
+            3000,
+            3500
+          ],
+          [
+            9000,
+            3500
+          ],
+          [
+            9000,
+            7500
+          ],
+          [
+            3000,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "stud_100"
+    },
+    {
+      "id": "R-REC-EXT",
+      "name": "外来送样等候交接间",
+      "zone": "Z-REC",
+      "function": "外来送样人员止步与登记交接",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "neutral",
+      "pressure_regime": 0,
+      "area_target": {
+        "value": 6.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "allowed_roles": [
+        "visitor",
+        "staff",
+        "sample"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          10850,
+          4500
+        ],
+        "boundary": [
+          [
+            9000,
+            3500
+          ],
+          [
+            12000,
+            3500
+          ],
+          [
+            12000,
+            5440
+          ],
+          [
+            9000,
+            5440
+          ]
+        ]
+      },
+      "origin": "engineer_derived",
+      "origin_note": "我方增补：明确外来送样人员止步边界，经互锁窗入内",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "C01",
+      "name": "内部样本验收暂存间",
+      "zone": "Z-REC",
+      "function": "内部接收核对、扫码与冷藏暂存",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "bio_or_amplicon",
+      "pressure_regime": -5,
+      "area_target": {
+        "value": 6.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "cleanliness": {
+        "value": "受控微负压",
+        "status": "tentative",
+        "note": "防拆包潜在样本外溢"
+      },
+      "allowed_roles": [
+        "staff",
+        "sample"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          10850,
+          6500
+        ],
+        "boundary": [
+          [
+            9000,
+            5440
+          ],
+          [
+            12000,
+            5440
+          ],
+          [
+            12000,
+            7500
+          ],
+          [
+            9000,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "C23",
+      "name": "细胞成品核对发运间",
+      "zone": "Z-REC",
+      "function": "冷链包装核对、留样交接与对外发运",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "clean_product",
+      "pressure_regime": 10,
+      "area_target": {
+        "value": 12.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "allowed_roles": [
+        "staff",
+        "product"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          1500,
+          5500
+        ],
+        "boundary": [
+          [
+            0,
+            3500
+          ],
+          [
+            3000,
+            3500
+          ],
+          [
+            3000,
+            7500
+          ],
+          [
+            0,
+            7500
+          ]
+        ]
+      },
+      "origin": "engineer_derived",
+      "origin_note": "我方增补：将细胞成品发运与外来收样 C01 彻底分离",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "C11",
+      "name": "细胞区洁净更衣缓冲",
+      "zone": "Z-CELL",
+      "function": "细胞制备人员更衣与气闸缓冲（按同班6人测算≥9.6m²）",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "neutral",
+      "pressure_regime": 15,
+      "area_target": {
+        "value": 12.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "经定员测算需 ≥9.6m²，取 12m²"
+      },
+      "cleanliness": {
+        "value": "C级",
+        "status": "tentative",
+        "note": "正压气闸屏障"
+      },
+      "allowed_roles": [
+        "staff"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          -2500,
+          1250
+        ],
+        "boundary": [
+          [
+            -5000,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2500
+          ],
+          [
+            -5000,
+            2500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "C21",
+      "name": "细胞制备核心间",
+      "zone": "Z-CELL",
+      "function": "细胞分离、培养与制剂分装（配置2台双人BSC+2组培养箱）",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "clean_product",
+      "pressure_regime": 30,
+      "area_target": {
+        "value": 25.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-MEP-01",
+        "note": "客户原拟20m²，经S2设备包络测算最小需22.5m²，纠偏调增至25m²"
+      },
+      "cleanliness": {
+        "value": "B+A级",
+        "status": "tentative",
+        "note": "安全柜局部A级，背景B级正压保护"
+      },
+      "allowed_roles": [
+        "staff",
+        "material",
+        "product"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          -2500,
+          4600
+        ],
+        "boundary": [
+          [
+            -5000,
+            2500
+          ],
+          [
+            0,
+            2500
+          ],
+          [
+            0,
+            7500
+          ],
+          [
+            -5000,
+            7500
+          ]
+        ]
+      },
+      "origin": "engineer_derived",
+      "origin_note": "我方定量纠偏：原拟20m²小于设备包络最小22.5m²，调增至25m²",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "C22",
+      "name": "预留细胞扩增间（二期）",
+      "zone": "Z-CELL",
+      "function": "二期产能预留空间",
+      "kind": "room",
+      "phase": "reserved",
+      "through_allowed": false,
+      "hazard_class": "clean_product",
+      "pressure_regime": 20,
+      "area_target": {
+        "value": 24.0,
+        "unit": "m2",
+        "status": "confirmed",
+        "source": "SRC-REQ-01"
+      },
+      "allowed_roles": [
+        "staff"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          -6600,
+          3750
+        ],
+        "boundary": [
+          [
+            -8200,
+            0
+          ],
+          [
+            -5000,
+            0
+          ],
+          [
+            -5000,
+            7500
+          ],
+          [
+            -8200,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "G20b",
+      "name": "PCR 专用更衣缓冲走廊",
+      "zone": "Z-MIC",
+      "function": "分子检测人员洁净更衣与各区独立进退通道",
+      "kind": "corridor",
+      "phase": "current",
+      "hazard_class": "neutral",
+      "pressure_regime": 5,
+      "area_target": {
+        "value": 22.5,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "allowed_roles": [
+        "staff"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          17250,
+          2575
+        ],
+        "boundary": [
+          [
+            12000,
+            1650
+          ],
+          [
+            21000,
+            1650
+          ],
+          [
+            21000,
+            3500
+          ],
+          [
+            13500,
+            3500
+          ],
+          [
+            13500,
+            7500
+          ],
+          [
+            12000,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "G13",
+      "name": "试剂准备间",
+      "zone": "Z-MIC",
+      "function": "PCR 反应体系配制与分装",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "clean_product",
+      "pressure_regime": 15,
+      "area_target": {
+        "value": 10.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "cleanliness": {
+        "value": "微正压(+15Pa档)",
+        "status": "tentative",
+        "note": "防止外源核酸气溶胶进入"
+      },
+      "allowed_roles": [
+        "staff",
+        "material"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          14750,
+          5500
+        ],
+        "boundary": [
+          [
+            13500,
+            3500
+          ],
+          [
+            16000,
+            3500
+          ],
+          [
+            16000,
+            7500
+          ],
+          [
+            13500,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "G12",
+      "name": "样本制备间",
+      "zone": "Z-MIC",
+      "function": "核酸提取与加样",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "bio_or_amplicon",
+      "pressure_regime": -5,
+      "area_target": {
+        "value": 10.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "cleanliness": {
+        "value": "微负压(-5Pa档)",
+        "status": "tentative",
+        "note": "防生物样本气溶胶外逸"
+      },
+      "allowed_roles": [
+        "staff",
+        "sample"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          17250,
+          5500
+        ],
+        "boundary": [
+          [
+            16000,
+            3500
+          ],
+          [
+            18560,
+            3500
+          ],
+          [
+            18560,
+            7500
+          ],
+          [
+            16000,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "G15",
+      "name": "闭管扩增检测间",
+      "zone": "Z-MIC",
+      "function": "实时荧光定量 PCR 闭管扩增（测算配置2台PCR仪）",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "bio_or_amplicon",
+      "pressure_regime": -10,
+      "area_target": {
+        "value": 10.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-P01",
+        "note": "满足短边净宽≥2250mm操作通道要求，取 4.0×2.5=10m²"
+      },
+      "cleanliness": {
+        "value": "负压(-10Pa档)",
+        "status": "tentative",
+        "note": "严防扩增子倒灌上游区"
+      },
+      "allowed_roles": [
+        "staff",
+        "sample",
+        "waste"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          19750,
+          5500
+        ],
+        "boundary": [
+          [
+            18560,
+            3500
+          ],
+          [
+            21000,
+            3500
+          ],
+          [
+            21000,
+            7500
+          ],
+          [
+            18560,
+            7500
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-REQ-01",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "G18",
+      "name": "生物废物原地灭活暂存间",
+      "zone": "Z-MIC",
+      "function": "立式高压灭菌器原地灭活、冷却与双层密闭装箱",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": true,
+      "hazard_class": "bio_or_amplicon",
+      "pressure_regime": -15,
+      "area_target": {
+        "value": 9.0,
+        "unit": "m2",
+        "status": "tentative",
+        "source": "DEC-W01"
+      },
+      "cleanliness": {
+        "value": "负压排风(-15Pa档)",
+        "status": "tentative",
+        "note": "重设备贴东侧主梁布置"
+      },
+      "allowed_roles": [
+        "staff",
+        "waste"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          22200,
+          6250
+        ],
+        "boundary": [
+          [
+            21000,
+            4500
+          ],
+          [
+            24000,
+            4500
+          ],
+          [
+            24000,
+            7500
+          ],
+          [
+            21000,
+            7500
+          ]
+        ]
+      },
+      "origin": "engineer_derived",
+      "origin_note": "我方增补：配置立式脉动真空高压灭菌器实现生物废物原地灭活",
+      "wall_type": "panel_50"
+    },
+    {
+      "id": "M01",
+      "name": "本层净化空调与纯水/特气设备机房（专业增补）",
+      "zone": "Z-SVC",
+      "function": "放置细胞/PCR独立空调箱、纯水主机与气瓶汇流排",
+      "kind": "room",
+      "phase": "current",
+      "through_allowed": false,
+      "hazard_class": "neutral",
+      "pressure_regime": 0,
+      "area_target": {
+        "value": 24.0,
+        "unit": "m2",
+        "status": "tentative",
+        "note": "按估算总风量 6428 m³/h 及纯水主机测算增补（≥20m²）"
+      },
+      "allowed_roles": [
+        "maintenance",
+        "staff",
+        "equipment"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          -4000,
+          9000
+        ],
+        "boundary": [
+          [
+            -8000,
+            7500
+          ],
+          [
+            0,
+            7500
+          ],
+          [
+            0,
+            10500
+          ],
+          [
+            -8000,
+            10500
+          ]
+        ]
+      },
+      "origin": "engineer_derived",
+      "origin_note": "我方增补：按总风量6428m³/h预留本层独立净化空调与纯水机房",
+      "wall_type": "masonry_200"
+    },
+    {
+      "id": "SC-SVC",
+      "name": "后勤服务与受控外运走道",
+      "zone": "Z-SVC",
+      "function": "内部耗材补给、机房检修、成品发运及灭活废物受控外运",
+      "kind": "corridor",
+      "phase": "current",
+      "hazard_class": "neutral",
+      "pressure_regime": 0,
+      "area_target": {
+        "value": 44.0,
+        "unit": "m2",
+        "status": "confirmed",
+        "source": "SRC-BASE-01"
+      },
+      "allowed_roles": [
+        "staff",
+        "maintenance",
+        "material",
+        "sample",
+        "product",
+        "waste",
+        "equipment"
+      ],
+      "cad": {
+        "block": "EDC_ROOM_TAG",
+        "layer": "标注-房间信息",
+        "insert": [
+          12000,
+          8425
+        ],
+        "boundary": [
+          [
+            0,
+            7500
+          ],
+          [
+            24000,
+            7500
+          ],
+          [
+            24000,
+            9350
+          ],
+          [
+            0,
+            9350
+          ]
+        ]
+      },
+      "origin": "client_specified",
+      "origin_source": "SRC-BASE-01",
+      "wall_type": "panel_50"
+    }
+  ],
+  "openings": [
+    {
+      "id": "D-MAIN",
+      "type": "double_door",
+      "between": [
+        "EXT-MAIN",
+        "R-HALL"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1500,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-BASE-01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          6000,
+          500
+        ],
+        "rotation": 0,
+        "swing_clear": 450
+      }
+    },
+    {
+      "id": "D-OFF",
+      "type": "door",
+      "between": [
+        "R-HALL",
+        "R-OFF"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 900,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "办公门标准净宽"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          4200,
+          3500
+        ],
+        "rotation": 0,
+        "swing_clear": 300
+      }
+    },
+    {
+      "id": "D-REC-EXT",
+      "type": "door",
+      "between": [
+        "R-HALL",
+        "R-REC-EXT"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 900,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          9750,
+          3500
+        ],
+        "rotation": 0,
+        "swing_clear": 280
+      }
+    },
+    {
+      "id": "PB-S01",
+      "type": "passbox",
+      "between": [
+        "R-REC-EXT",
+        "C01"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 600,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "interlock": "电子互锁 + 紫外消毒，外来侧与内部验收侧严禁同时开启",
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          11350,
+          5440
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "D-C01",
+      "type": "door",
+      "between": [
+        "C01",
+        "SC-SVC"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 900,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          9750,
+          7500
+        ],
+        "rotation": 0,
+        "swing_clear": 320
+      }
+    },
+    {
+      "id": "PB-C23",
+      "type": "passbox",
+      "between": [
+        "C21",
+        "C23"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 600,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "interlock": "洁净互锁传递窗",
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          0,
+          5500
+        ],
+        "rotation": 90
+      }
+    },
+    {
+      "id": "D-C23-SVC",
+      "type": "door",
+      "between": [
+        "C23",
+        "SC-SVC"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1000,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-S01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          2100,
+          7500
+        ],
+        "rotation": 0,
+        "swing_clear": 350
+      }
+    },
+    {
+      "id": "D-C11",
+      "type": "door",
+      "between": [
+        "R-HALL",
+        "C11"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1000,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "兼顾安全柜进场最小净宽 ≥970mm"
+      },
+      "interlock": "与 D-C21 气闸互锁（火警断电自动释放）",
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          0,
+          1450
+        ],
+        "rotation": 90,
+        "swing_clear": 300
+      }
+    },
+    {
+      "id": "D-C21",
+      "type": "door",
+      "between": [
+        "C11",
+        "C21"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1100,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "满足双人安全柜拆装进场净宽(820+150=970mm)"
+      },
+      "interlock": "与 D-C11 气闸互锁",
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          -1200,
+          2500
+        ],
+        "rotation": 0,
+        "swing_clear": 320
+      }
+    },
+    {
+      "id": "D-C22",
+      "type": "door",
+      "between": [
+        "C11",
+        "C22"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1000,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "二期预留门洞封闭"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          -5000,
+          1250
+        ],
+        "rotation": 90,
+        "swing_clear": 300
+      }
+    },
+    {
+      "id": "D-M01",
+      "type": "double_door",
+      "between": [
+        "SC-SVC",
+        "M01"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1500,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "满足空调机组段与纯水主机进场检修"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          0,
+          8425
+        ],
+        "rotation": 90,
+        "swing_clear": 420
+      }
+    },
+    {
+      "id": "D-G20B",
+      "type": "door",
+      "between": [
+        "R-HALL",
+        "G20b"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 900,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          12000,
+          2550
+        ],
+        "rotation": 90,
+        "swing_clear": 280
+      }
+    },
+    {
+      "id": "D-G13",
+      "type": "door",
+      "between": [
+        "G20b",
+        "G13"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 950,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          14250,
+          3500
+        ],
+        "rotation": 0,
+        "swing_clear": 260
+      }
+    },
+    {
+      "id": "D-G12",
+      "type": "door",
+      "between": [
+        "G20b",
+        "G12"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 950,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          16750,
+          3500
+        ],
+        "rotation": 0,
+        "swing_clear": 260
+      }
+    },
+    {
+      "id": "D-G15",
+      "type": "door",
+      "between": [
+        "G20b",
+        "G15"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 900,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          19250,
+          3500
+        ],
+        "rotation": 0,
+        "swing_clear": 260
+      }
+    },
+    {
+      "id": "PB-G13",
+      "type": "passbox",
+      "between": [
+        "SC-SVC",
+        "G13"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 500,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "interlock": "洁净试剂专用互锁传递窗",
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          15400,
+          7500
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "PB-G12",
+      "type": "passbox",
+      "between": [
+        "SC-SVC",
+        "G12"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 500,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-P01"
+      },
+      "interlock": "待检样本专用互锁传递窗（与试剂窗物理分开）",
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          17900,
+          7500
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "PB-W01",
+      "type": "passbox",
+      "between": [
+        "G15",
+        "G18"
+      ],
+      "direction": "a_to_b",
+      "clear_width_target": {
+        "value": 600,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-W01"
+      },
+      "interlock": "扩增废管单向排废传递窗",
+      "cad": {
+        "block": "EDC_PASSBOX",
+        "layer": "门窗-传递窗",
+        "insert": [
+          21000,
+          6500
+        ],
+        "rotation": 90
+      }
+    },
+    {
+      "id": "D-G18-SVC",
+      "type": "door",
+      "between": [
+        "G18",
+        "SC-SVC"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1000,
+        "unit": "mm",
+        "status": "tentative",
+        "source": "DEC-W01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          22100,
+          7500
+        ],
+        "rotation": 0,
+        "swing_clear": 310
+      }
+    },
+    {
+      "id": "D-G20B-SVC",
+      "type": "door",
+      "between": [
+        "G20b",
+        "SC-SVC"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 900,
+        "unit": "mm",
+        "status": "tentative",
+        "note": "内部应急连通门"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          12750,
+          7500
+        ],
+        "rotation": 0,
+        "swing_clear": 280
+      }
+    },
+    {
+      "id": "D-SVC-EXT",
+      "type": "double_door",
+      "between": [
+        "SC-SVC",
+        "EXT-SVC"
+      ],
+      "direction": "both",
+      "clear_width_target": {
+        "value": 1500,
+        "unit": "mm",
+        "status": "confirmed",
+        "source": "SRC-BASE-01"
+      },
+      "cad": {
+        "block": "EDC_DOOR",
+        "layer": "门窗-洁净平开门",
+        "insert": [
+          24000,
+          8425
+        ],
+        "rotation": 90,
+        "swing_clear": 420
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "EQ-BSC-01",
+      "name": "双人二级生物安全柜",
+      "room": "C21",
+      "model_status": "placeholder",
+      "size_target": {
+        "value": {
+          "w": 1500,
+          "d": 800,
+          "h": 2200
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "按日产4批测算配置2台，最小进场宽820mm"
+      },
+      "ship_size_mm": {
+        "w": 1500,
+        "d": 820,
+        "h": 1950
+      },
+      "operating_weight_kg": 240,
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          -2500,
+          6850
+        ],
+        "rotation": 0
+      },
+      "sizing_key": "TH-BSC"
+    },
+    {
+      "id": "EQ-AUTO-01",
+      "name": "立式脉动真空高压灭菌器（原地灭活）",
+      "room": "G18",
+      "model_status": "placeholder",
+      "size_target": {
+        "value": {
+          "w": 750,
+          "d": 800,
+          "h": 1350
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "满载360kg，折算荷载超2.5kPa，贴东侧主梁布置"
+      },
+      "ship_size_mm": {
+        "w": 780,
+        "d": 820,
+        "h": 1400
+      },
+      "operating_weight_kg": 360,
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-机电主机",
+        "insert": [
+          23350,
+          5150
+        ],
+        "rotation": 0
+      },
+      "sizing_key": "TH-AUTO"
+    },
+    {
+      "id": "EQ-BSC-02",
+      "name": "双人生物安全柜",
+      "room": "C21",
+      "model_status": "placeholder",
+      "sizing_key": "TH-BSC",
+      "size_target": {
+        "value": {
+          "w": 1500,
+          "d": 800,
+          "h": 2200
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          -4050,
+          5200
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "EQ-INC-01",
+      "name": "二氧化碳培养箱（双层叠放位）",
+      "room": "C21",
+      "model_status": "placeholder",
+      "sizing_key": "二氧化碳培养箱（双层叠放位）",
+      "size_target": {
+        "value": {
+          "w": 700,
+          "d": 700,
+          "h": 1800
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          -400,
+          4300
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "EQ-INC-02",
+      "name": "二氧化碳培养箱（双层叠放位）",
+      "room": "C21",
+      "model_status": "placeholder",
+      "sizing_key": "二氧化碳培养箱（双层叠放位）",
+      "size_target": {
+        "value": {
+          "w": 700,
+          "d": 700,
+          "h": 1800
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          -400,
+          6200
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "EQ-BENCH-01",
+      "name": "洁净超净工作台",
+      "room": "G13",
+      "model_status": "placeholder",
+      "sizing_key": "洁净超净工作台",
+      "size_target": {
+        "value": {
+          "w": 1200,
+          "d": 750,
+          "h": 1900
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          14750,
+          7000
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "EQ-EXT-01",
+      "name": "样本生物安全柜+全自动核酸提取仪",
+      "room": "G12",
+      "model_status": "placeholder",
+      "sizing_key": "样本生物安全柜+全自动核酸提取仪",
+      "size_target": {
+        "value": {
+          "w": 1500,
+          "d": 800,
+          "h": 2100
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          17250,
+          7000
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "EQ-PCR-01",
+      "name": "实时荧光PCR仪实验台位",
+      "room": "G15",
+      "model_status": "placeholder",
+      "sizing_key": "TH-PCR",
+      "size_target": {
+        "value": {
+          "w": 800,
+          "d": 650,
+          "h": 900
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          19050,
+          7000
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "id": "EQ-PCR-02",
+      "name": "实时荧光PCR仪实验台位",
+      "room": "G15",
+      "model_status": "placeholder",
+      "sizing_key": "TH-PCR",
+      "size_target": {
+        "value": {
+          "w": 800,
+          "d": 650,
+          "h": 900
+        },
+        "unit": "mm",
+        "status": "tentative",
+        "note": "计算输入的方案占位包络"
+      },
+      "cad": {
+        "block": "EDC_EQUIP",
+        "layer": "设备-工艺核心",
+        "insert": [
+          20400,
+          7000
+        ],
+        "rotation": 0
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "RT-VIS-01",
+      "category": "visitor",
+      "roles": [
+        "visitor",
+        "sample"
+      ],
+      "scenario": "外来人员送样至等候交接间后原路离开，全程不进入内部受控区",
+      "nodes": [
+        "EXT-MAIN",
+        "R-HALL",
+        "R-REC-EXT"
+      ],
+      "via": [
+        "D-MAIN",
+        "D-REC-EXT"
+      ],
+      "forbidden": [
+        "C01",
+        "C21",
+        "G13",
+        "G12",
+        "G15",
+        "SC-SVC",
+        "M01"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-VIS-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-人员",
+          "insert": [
+            8200,
+            2000
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "RT-SMP-01",
+      "category": "sample",
+      "roles": [
+        "sample"
+      ],
+      "item_state": "二级密封转运箱",
+      "scenario": "来样由交接间经单向互锁传递窗入 C01 验收，再封装经后勤走道入样本制备间 G12",
+      "nodes": [
+        "R-REC-EXT",
+        "C01",
+        "SC-SVC",
+        "G12"
+      ],
+      "via": [
+        "PB-S01",
+        "D-C01",
+        "PB-G12"
+      ],
+      "shared_segments": [
+        {
+          "with_route": "RT-MAT-01",
+          "objects": [
+            "SC-SVC"
+          ],
+          "control": "待检样本置于密闭生物安全转运箱内，与清洁试剂分车分时段通行，且分别由独立传递窗 PB-G12 / PB-G13 入区",
+          "basis": "",
+          "status": "tentative"
+        }
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-SMP-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-物料",
+          "insert": [
+            11350,
+            6100
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    {
+      "id": "RT-MAT-01",
+      "category": "material",
+      "roles": [
+        "material"
+      ],
+      "item_state": "外清后洁净周转箱",
+      "scenario": "洁净试剂耗材自货梯口经后勤走道由专用传递窗入试剂准备间 G13",
+      "nodes": [
+        "EXT-SVC",
+        "SC-SVC",
+        "G13"
+      ],
+      "via": [
+        "D-SVC-EXT",
+        "PB-G13"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-MAT-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-物料",
+          "insert": [
+            19500,
+            8425
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "RT-PRD-01",
+      "category": "product",
+      "roles": [
+        "product"
+      ],
+      "item_state": "冷链封装成品",
+      "scenario": "细胞制剂由 C21 经传递窗入独立成品发运间 C23 核对，经后勤走道至货梯口发运",
+      "nodes": [
+        "C21",
+        "C23",
+        "SC-SVC",
+        "EXT-SVC"
+      ],
+      "via": [
+        "PB-C23",
+        "D-C23-SVC",
+        "D-SVC-EXT"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-PRD-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-物料",
+          "insert": [
+            2100,
+            6300
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    {
+      "id": "RT-STF-CELL",
+      "category": "staff",
+      "roles": [
+        "staff"
+      ],
+      "scenario": "细胞区人员由门厅经 C11 洁净更衣气闸进入细胞制备间 C21",
+      "nodes": [
+        "EXT-MAIN",
+        "R-HALL",
+        "C11",
+        "C21"
+      ],
+      "via": [
+        "D-MAIN",
+        "D-C11",
+        "D-C21"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-STF-CELL-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-人员",
+          "insert": [
+            -1200,
+            1450
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "id": "RT-STF-PCR",
+      "category": "staff",
+      "roles": [
+        "staff"
+      ],
+      "scenario": "分子区人员由门厅经 G20b 专用缓冲走廊分别进出各 PCR 分区，不穿越下游区",
+      "nodes": [
+        "EXT-MAIN",
+        "R-HALL",
+        "G20b",
+        "G13"
+      ],
+      "via": [
+        "D-MAIN",
+        "D-G20B",
+        "D-G13"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-STF-PCR-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-人员",
+          "insert": [
+            13200,
+            2575
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "RT-WST-01",
+      "category": "waste",
+      "roles": [
+        "waste"
+      ],
+      "item_state": "G18 原地高压灭活后双层密封周转箱",
+      "scenario": "扩增产物废管经单向窗入 G18 原地高压灭活，封装后经后勤走道受控外运至货梯口",
+      "nodes": [
+        "G15",
+        "G18",
+        "SC-SVC",
+        "EXT-SVC"
+      ],
+      "via": [
+        "PB-W01",
+        "D-G18-SVC",
+        "D-SVC-EXT"
+      ],
+      "shared_segments": [
+        {
+          "with_route": "RT-SMP-01",
+          "objects": [
+            "SC-SVC"
+          ],
+          "control": "废物须在 G18 完成原地高压灭活并双层密闭装箱，错开收样时段并清场消毒后转运",
+          "basis": "",
+          "status": "tentative"
+        },
+        {
+          "with_route": "RT-MAT-01",
+          "objects": [
+            "SC-SVC",
+            "D-SVC-EXT"
+          ],
+          "control": "灭活密闭废物与洁净耗材入库分时段清场错峰使用后勤走道与货梯出口",
+          "basis": "",
+          "status": "tentative"
+        },
+        {
+          "with_route": "RT-PRD-01",
+          "objects": [
+            "SC-SVC",
+            "D-SVC-EXT"
+          ],
+          "control": "成品发运时段锁闭 G18 外运门，严禁与废物转运同时进行",
+          "basis": "",
+          "status": "tentative"
+        }
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-WST-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-污物",
+          "insert": [
+            22800,
+            8425
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "RT-EVAC-01",
+      "category": "evacuation",
+      "roles": [
+        "staff"
+      ],
+      "scenario": "分子检测深处作业人员经缓冲走廊及主门厅向安全出口 1 疏散（门禁火警断电释放）",
+      "nodes": [
+        "G15",
+        "G20b",
+        "R-HALL",
+        "EXT-MAIN"
+      ],
+      "via": [
+        "D-G15",
+        "D-G20B",
+        "D-MAIN"
+      ],
+      "cad_marks": [
+        {
+          "id": "RT-EVAC-01-M1",
+          "block": "EDC_ARROW",
+          "layer": "流线-疏散",
+          "insert": [
+            9500,
+            1800
+          ],
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-MEP-01",
+      "topic": "需求批判性补全：增补 24 m² 本层净化空调与纯水/特气综合机房 M01",
+      "options": [
+        "选项A（原客户漏项）：不留机房，全部面积排业务用房",
+        "选项B（总师推荐）：按估算风量 6428 m³/h 及纯水制备需求，紧邻后勤管井增补 24 m² 独立机房 M01"
+      ],
+      "chosen": "选项B",
+      "reason": "细胞区（B+A/C级）与 PCR 区必须分设独立空调通风系统；若方案阶段不预留机房，进入深化阶段将面临 20+ m² 缺口导致平面推倒重来",
+      "impact": "已纳入总面积平衡核算（仍留有场地余量）",
+      "confirmed_by": "王工（项目负责人）",
+      "date": "2026-11-25",
+      "status": "confirmed"
+    },
+    {
+      "id": "DEC-S01",
+      "topic": "S-01 外来样本接收与成品发运界面设置",
+      "options": [
+        "选项A：沿用普通敞开窗口收样并与成品共用通道",
+        "选项B（推荐）：增设外来送样等候交接间 R-REC-EXT + 互锁传递窗 PB-S01 至内部微负压验收间 C01，成品发运独立走正压间 C23"
+      ],
+      "chosen": "选项B",
+      "reason": "明确外来人员止步边界，防止外来人员进入内部走廊，将来样与细胞成品物理及压差双重隔离",
+      "impact": "占用中部 12 m²（R-REC-EXT + C01）",
+      "confirmed_by": "王工（项目负责人）",
+      "date": "2026-11-25",
+      "status": "confirmed"
+    },
+    {
+      "id": "DEC-P01",
+      "topic": "P-01 PCR 分区压差梯度与人员进退方式",
+      "options": [
+        "选项A：串联穿越式缓冲间",
+        "选项B（推荐）：设 +5Pa 缓冲走廊 G20b 分别独立进出 G13(+15Pa)/G12(-5Pa)/G15(-10Pa)，杜绝气溶胶倒灌"
+      ],
+      "chosen": "选项B",
+      "reason": "兼顾人员独立进退不互穿与核酸扩增产物负压防外泄",
+      "impact": "需客户在确认单书面确认本期仅做闭管扩增（若开盖测序需增设独立产物分析负压区）",
+      "confirmed_by": "王工（项目负责人）",
+      "date": "2026-11-25",
+      "status": "confirmed"
+    },
+    {
+      "id": "DEC-W01",
+      "topic": "W-01 污物原地灭活与后勤服务走道共用方式",
+      "options": [
+        "选项A（本版推荐）：增设 -15Pa 原地高压灭活间 G18，灭活双层密封后分时段清场共用 SC-SVC 至货梯口",
+        "选项B：沿东侧外墙切出全长独立污物走廊（需缩减 PCR 各间面积约 22%，低于设备最小包络面积）"
+      ],
+      "chosen": "选项A（提交客户确认生物安全等级与外运频次）",
+      "reason": "原建筑仅有单一货梯出口 EXT-SVC，且测算表明切独立走廊会导致 G12/G13 低于最小工程包络面积；先在 G18 原地灭活消除活性风险",
+      "impact": "在客户确认单中作为必签项披露；G18 灭菌器重 360kg 待结构专业复核布置并做结构复核",
+      "confirmed_by": "王工（项目负责人）",
+      "date": "2026-11-25",
+      "status": "confirmed"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-W01",
+      "title": "W-01 灭活后废物与后勤物料共用 SC-SVC 走道的运行条件待客户确认",
+      "type": "client_confirm",
+      "objects": [
+        "G18",
+        "SC-SVC",
+        "D-SVC-EXT",
+        "RT-WST-01"
+      ],
+      "evidence": "GB 50457-2019 5.3.5 要求有活性生物废物灭活后传出；原建筑仅有一处货梯接口 EXT-SVC",
+      "handling": "方案按 G18(-15Pa) 原地高压灭活 + 双层密闭箱 + 分时段清场外运布置",
+      "close_condition": "客户确认废物类别、日产量频次及监管归属，签认受控共用条件",
+      "owner": "客户项目代表 / 主设",
+      "status": "open",
+      "blocks_gates": []
+    },
+    {
+      "id": "ISS-P01",
+      "title": "P-01 PCR 检测平台是否为纯闭管扩增（是否涉及开盖产物分析或测序建库）",
+      "type": "client_confirm",
+      "objects": [
+        "G20b",
+        "G13",
+        "G12",
+        "G15"
+      ],
+      "evidence": "WS/T 230-2024 7.2.1；开盖操作将显著改变污染控制与排风要求",
+      "handling": "按纯闭管荧光 PCR 三区（配置 2 台 PCR 仪）+ G20b 专用缓冲走廊设计",
+      "close_condition": "客户书面确认检测清单与开闭管方式",
+      "owner": "客户技术负责人",
+      "status": "open",
+      "blocks_gates": []
+    },
+    {
+      "id": "ISS-S01",
+      "title": "S-01 外来送样高峰频次与冷链转运箱最大尺寸确认",
+      "type": "client_confirm",
+      "objects": [
+        "R-REC-EXT",
+        "PB-S01",
+        "C01",
+        "C23"
+      ],
+      "evidence": "本版已拆分为 R-REC-EXT 外来交接 + C01(-5Pa) 内部验收 + C23(+10Pa) 独立成品发运",
+      "handling": "按 6 m² 等候交接间与 600 mm 电子互锁传递窗设计",
+      "close_condition": "客户确认送样箱最大外形尺寸及单次并发批数",
+      "owner": "客户运营负责人",
+      "status": "open",
+      "blocks_gates": []
+    }
+  ],
+  "input_ledger": [
+    {
+      "id": "INP-01",
+      "category": "总体格局与分期",
+      "origin": "client_specified",
+      "status": "confirmed",
+      "source": "SRC-REQ-01",
+      "content": "保留左细胞制备、右菌群/PCR检测、中部参观走廊、上部综合办公格局，并预留二期细胞扩增间 C22"
+    },
+    {
+      "id": "INP-02",
+      "category": "本层综合机电与纯水机房",
+      "origin": "engineer_derived",
+      "status": "tentative",
+      "content": "主动增补 24 m² 本层净化空调与纯水/特气设备机房 M01",
+      "basis_or_impact": "客户原单未列机房；经 S2 风量匡算（6428 m³/h，细胞与PCR系统独立）及纯水制备需求补齐，避免深化阶段推倒重来"
+    },
+    {
+      "id": "INP-03",
+      "category": "核心间面积定量纠偏与交接隔离",
+      "origin": "engineer_derived",
+      "status": "tentative",
+      "content": "将细胞制备核心间 C21 由 20 m² 调增至 25 m²；增设外来送样止步间 R-REC-EXT 与 -15Pa 原地灭活间 G18",
+      "basis_or_impact": "2 台双人安全柜+2 组培养箱操作检修最小包络需 22.5 m²；来样（C01）与成品发运（C23）物理及压差双重隔离"
+    },
+    {
+      "id": "INP-04",
+      "category": "产能通量与建设档位基准",
+      "origin": "client_tbd",
+      "status": "tentative",
+      "content": "按 L2（备案与中试均衡档）、细胞日产 4 批、闭管荧光 PCR 日检 180 样本、同班在岗 6 人代拟推算",
+      "basis_or_impact": "若贵方实际需申报商业化 GMP（L3）或涉及开盖高通量测序，需增加梯次气闸、独立QC室及独立产物负压区"
+    },
+    {
+      "id": "INP-05",
+      "category": "现场层高、货梯与楼板荷载前提",
+      "origin": "site_assumed",
+      "status": "tentative",
+      "content": "暂按梁下净高 ≥3100 mm、货梯门净宽 1400 mm、办公楼板原活荷载 2.5 kN/m² 推演",
+      "basis_or_impact": "待物业提供结构图与现场复尺确认；G18 立式灭菌器折算 3.92 kN/m² 已贴东侧主梁布置，深化须结构专业复核"
+    }
+  ],
+  "sizing_basis": {
+    "input_sha256": "520f6425c12fdfdcc81976e55a13f2a052569057c01f564245fbe3d70f58833a",
+    "room_ids": [
+      "C01",
+      "C11",
+      "C21",
+      "C23",
+      "G12",
+      "G13",
+      "G15",
+      "G18",
+      "M01"
+    ]
+  }
+}

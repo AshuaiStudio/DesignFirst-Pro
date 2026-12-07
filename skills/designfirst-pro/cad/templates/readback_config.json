@@ -1,0 +1,20 @@
+{
+  "units": "mm",
+  "id_attrib": "ID",
+  "route_attrib": "ROUTE",
+  "phase_attrib": "PHASE",
+  "phase_values": {
+    "current": ["current", "本期"],
+    "reserved": ["reserved", "预留"]
+  },
+  "room_boundary_layers": ["校验-净面积边界", "A-ROOM-BNDY"],
+  "required_attribs": {
+    "door": ["SWING_CLEAR"],
+    "double_door": ["SWING_CLEAR"]
+  },
+  "numeric_attribs": ["SWING_CLEAR"],
+  "stage_stamp_text": ["方案设计", "供客户确认", "不作施工"],
+  "area_tol_pct": 10,
+  "default_tol_pos": 50,
+  "default_tol_rot": 1.0
+}

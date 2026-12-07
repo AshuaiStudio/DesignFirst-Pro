@@ -1,0 +1,18 @@
+{
+  "project_id": "OPT-ASM-2026",
+  "project_tier": "L2",
+  "room_envelopes": [
+    {
+      "room_id": "W-ASM",
+      "equipment_list": [
+        {
+          "equipment_id": "EQ-ALIGN-01",
+          "name": "六轴主动对准贴合机",
+          "w_mm": 1800,
+          "d_mm": 1400,
+          "ship_w_mm": 1400
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "signoffs": [
+    {
+      "gate_point": "G1",
+      "name": "请填写项目负责人姓名",
+      "role": "项目负责人",
+      "date": "2026-11-25",
+      "decision": "approved",
+      "model_sha256": "运行 gate.py --print-hashes 获取",
+      "comments": "确认推荐方案分区、流线与待客户确认清单，同意转交 CAD 绘制"
+    },
+    {
+      "gate_point": "G2",
+      "name": "请填写项目负责人姓名",
+      "role": "项目负责人",
+      "date": "2026-11-25",
+      "decision": "approved",
+      "model_sha256": "运行 gate.py --print-hashes 获取",
+      "files": {
+        "pdf": "运行 gate.py --print-hashes 获取",
+        "dwg": "运行 gate.py --print-hashes 获取"
+      },
+      "comments": "已审阅同版 PDF 图面与待确认签认单，同意发出供客户确认"
+    }
+  ]
+}

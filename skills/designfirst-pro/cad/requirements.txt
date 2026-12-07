@@ -1,0 +1,8 @@
+ezdxf>=1.4
+shapely>=2.1
+fonttools
+pypdf
+pymupdf
+python-docx
+# 仅在 Windows 上使用 --autocad-com 驱动已打开的 AutoCAD 时需要：
+# pywin32

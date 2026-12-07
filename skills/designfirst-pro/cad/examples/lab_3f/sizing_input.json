@@ -1,0 +1,236 @@
+{
+  "project_id": "DEMO-LAB-2026",
+  "project_tier": "L2",
+  "site": {
+    "available_net_area_m2": 360.0,
+    "allowable_floor_load_kpa": 2.5,
+    "freight_lift_door_w_mm": 1400,
+    "corridor_grossing_factor": 1.32
+  },
+  "throughput_items": [
+    {
+      "id": "TH-BSC",
+      "name": "二级A2生物安全柜（细胞制备核心位）",
+      "room": "C21",
+      "daily_demand": 4,
+      "demand_unit": "批次/日",
+      "batch_capacity": 1,
+      "cycle_hours": 3.0,
+      "shift_hours": 8.0,
+      "utilization": 0.8,
+      "redundancy": 0
+    },
+    {
+      "id": "TH-PCR",
+      "name": "实时荧光定量 PCR 扩增仪",
+      "room": "G15",
+      "daily_demand": 180,
+      "demand_unit": "样本/日",
+      "batch_capacity": 90,
+      "cycle_hours": 2.0,
+      "shift_hours": 8.0,
+      "utilization": 0.8,
+      "redundancy": 1
+    },
+    {
+      "id": "TH-AUTO",
+      "name": "立式脉动真空高压灭菌器（原地生物灭活）",
+      "room": "G18",
+      "daily_demand": 8,
+      "demand_unit": "标准灭菌袋/日",
+      "batch_capacity": 3,
+      "cycle_hours": 2.0,
+      "shift_hours": 8.0,
+      "utilization": 0.85,
+      "redundancy": 0
+    }
+  ],
+  "room_envelopes": [
+    {
+      "room_id": "C21",
+      "room_name": "细胞制备核心间",
+      "floor_min_m2": 16.0,
+      "circulation_factor": 1.45,
+      "aux_bench_m2": 1.5,
+      "door_swing_m2": 1.2,
+      "layout_mode": "single_row",
+      "equipment_list": [
+        {
+          "equipment_id": "EQ-BSC-01",
+          "name": "双人生物安全柜",
+          "from_calc": "TH-BSC",
+          "w_mm": 1500,
+          "d_mm": 800,
+          "h_mm": 2200,
+          "op_front_mm": 1400,
+          "maint_rear_mm": 200,
+          "side_clear_mm": 200,
+          "ship_w_mm": 820,
+          "operating_weight_kg": 240
+        },
+        {
+          "name": "二氧化碳培养箱（双层叠放位）",
+          "count": 2,
+          "w_mm": 700,
+          "d_mm": 700,
+          "h_mm": 1800,
+          "op_front_mm": 1000,
+          "maint_rear_mm": 150,
+          "side_clear_mm": 150,
+          "ship_w_mm": 700,
+          "operating_weight_kg": 180
+        }
+      ]
+    },
+    {
+      "room_id": "G13",
+      "room_name": "试剂准备间",
+      "floor_min_m2": 8.0,
+      "circulation_factor": 1.4,
+      "aux_bench_m2": 1.2,
+      "layout_mode": "single_row",
+      "equipment_list": [
+        {
+          "name": "洁净超净工作台",
+          "count": 1,
+          "w_mm": 1200,
+          "d_mm": 750,
+          "h_mm": 1900,
+          "op_front_mm": 1100,
+          "maint_rear_mm": 100,
+          "side_clear_mm": 200,
+          "ship_w_mm": 750
+        }
+      ]
+    },
+    {
+      "room_id": "G12",
+      "room_name": "样本制备间",
+      "floor_min_m2": 8.5,
+      "circulation_factor": 1.4,
+      "aux_bench_m2": 1.4,
+      "layout_mode": "single_row",
+      "equipment_list": [
+        {
+          "name": "样本生物安全柜+全自动核酸提取仪",
+          "count": 1,
+          "w_mm": 1500,
+          "d_mm": 800,
+          "h_mm": 2100,
+          "op_front_mm": 1100,
+          "maint_rear_mm": 100,
+          "side_clear_mm": 200,
+          "ship_w_mm": 750
+        }
+      ]
+    },
+    {
+      "room_id": "G15",
+      "room_name": "闭管扩增检测间",
+      "floor_min_m2": 6.5,
+      "circulation_factor": 1.35,
+      "aux_bench_m2": 1.2,
+      "layout_mode": "single_row",
+      "equipment_list": [
+        {
+          "name": "实时荧光PCR仪实验台位",
+          "from_calc": "TH-PCR",
+          "w_mm": 800,
+          "d_mm": 650,
+          "h_mm": 900,
+          "op_front_mm": 950,
+          "maint_rear_mm": 0,
+          "side_clear_mm": 150,
+          "ship_w_mm": 650
+        }
+      ]
+    },
+    {
+      "room_id": "G18",
+      "room_name": "生物废物原地灭活暂存间",
+      "floor_min_m2": 8.0,
+      "circulation_factor": 1.45,
+      "aux_bench_m2": 1.5,
+      "layout_mode": "single_row",
+      "equipment_list": [
+        {
+          "equipment_id": "EQ-AUTO-01",
+          "name": "立式脉动真空高压灭菌器",
+          "from_calc": "TH-AUTO",
+          "w_mm": 750,
+          "d_mm": 800,
+          "h_mm": 1350,
+          "op_front_mm": 1200,
+          "maint_rear_mm": 500,
+          "side_clear_mm": 300,
+          "ship_w_mm": 780,
+          "operating_weight_kg": 360
+        }
+      ]
+    }
+  ],
+  "gowning_zones": [
+    {
+      "room_id": "C11",
+      "zone_name": "细胞区洁净更衣与气闸缓冲",
+      "max_shift_staff": 6,
+      "max_batch_entry": 3,
+      "area_per_locker_m2": 0.7,
+      "area_per_airlock_person_m2": 1.8,
+      "min_area_m2": 9.0,
+      "min_short_side_mm": 2400
+    }
+  ],
+  "storage_and_waste": [
+    {
+      "room_id": "C01",
+      "name": "内部样本验收与冷藏暂存间",
+      "daily_volume_m3": 0.15,
+      "turnover_days": 5,
+      "stack_height_m": 1.5,
+      "utilization": 0.45,
+      "fixed_equip_m2": 3.5,
+      "min_area_m2": 6.0,
+      "min_short_side_mm": 2000
+    },
+    {
+      "room_id": "C23",
+      "name": "细胞成品冷链核对与发运间",
+      "daily_volume_m3": 0.25,
+      "turnover_days": 4,
+      "stack_height_m": 1.5,
+      "utilization": 0.45,
+      "fixed_equip_m2": 6.0,
+      "min_area_m2": 9.0,
+      "min_short_side_mm": 2600
+    }
+  ],
+  "hvac_and_mep": {
+    "systems": [
+      {
+        "id": "SYS-CELL",
+        "name": "细胞制备净化空调系统（B+A/C级）",
+        "zones_area_m2": 32.0,
+        "ceiling_height_m": 2.6,
+        "ach": 40
+      },
+      {
+        "id": "SYS-PCR",
+        "name": "PCR分子检测与灭活防倒灌通风系统",
+        "zones_area_m2": 58.0,
+        "ceiling_height_m": 2.6,
+        "ach": 15
+      }
+    ],
+    "utility_rooms": [
+      {
+        "kind": "mep",
+        "name": "本层净化空调与纯水/特气综合设备机房",
+        "provision_mode": "on_floor_room",
+        "room_id": "M01",
+        "min_area_m2": 20.0,
+        "min_short_side_mm": 2800
+      }
+    ]
+  }
+}

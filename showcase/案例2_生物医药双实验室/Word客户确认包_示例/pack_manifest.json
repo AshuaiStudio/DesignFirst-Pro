@@ -1,0 +1,27 @@
+{
+  "pack_type": "confirm_draft",
+  "tool_version": "designfirst-pro-2.0.0",
+  "created_at": "2026-12-07T11:09:10+08:00",
+  "ready_for_client": false,
+  "test_mode": false,
+  "not_for_release": true,
+  "stale_warning": null,
+  "model_sha256": "76db8832ec91314549ed1fb6d6ed951ce9efe3e37b0c83d2c32c184f41749406",
+  "calc_sha256": null,
+  "revision": "A",
+  "tier": "L2",
+  "gate_status": "NO_VALID_GATE_RECEIPT",
+  "pdf": {
+    "file": "5F_双实验室平面图册.pdf",
+    "sha256": "25cc6b01a211e09b371fbb720ab670e25ba9f27f2d7fc3996e0805378f9df86a"
+  },
+  "files": [
+    "01_工艺方案与专业完善说明.md",
+    "01_工艺方案与专业完善说明.docx",
+    "02_房间功能与面积对照表.md",
+    "02_房间功能与面积对照表.docx",
+    "03_待客户确认与现场核实签认单.md",
+    "03_待客户确认与现场核实签认单.docx",
+    "5F_双实验室平面图册.pdf"
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://company.internal/schemas/edcad-0.2.schema.json",
+  "title": "Engineering Design to CAD Model (edcad-0.2, compatible with 0.1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "domain_profile",
+    "process_steps",
+    "sources",
+    "roles",
+    "zones",
+    "rooms",
+    "openings",
+    "routes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "edcad-0.1"
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "concept",
+            "preliminary",
+            "design_confirm"
+          ],
+          "default": "design_confirm"
+        }
+      }
+    },
+    "domain_profile": {
+      "type": "object",
+      "required": [
+        "industry",
+        "mep_strategy"
+      ],
+      "properties": {
+        "industry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regulatory_bodies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "biosafety_level": {
+          "type": "string"
+        },
+        "key_hazards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mep_strategy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requires_dedicated_mep": {
+          "type": "boolean"
+        },
+        "egress_criteria": {
+          "type": "object"
+        }
+      }
+    },
+    "process_steps": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "main",
+              "qc",
+              "support",
+              "storage",
+              "waste",
+              "mep"
+            ]
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "external_facility": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array"
+          },
+          "outputs": {
+            "type": "array"
+          },
+          "contamination_change": {
+            "type": "string"
+          },
+          "required_equipment": {
+            "type": "array"
+          },
+          "env_requirements": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array"
+    },
+    "roles": {
+      "type": "array"
+    },
+    "zones": {
+      "type": "array"
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cad": {
+            "type": "object",
+            "properties": {
+              "boundary": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "planning_geometry": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "shell": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "boundary": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "polygon_mm": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "polygon": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "vertices": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "requested_area_m2": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "capacity_decision": {
+            "type": "string"
+          },
+          "floor": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "construction_state": {
+            "type": "string",
+            "enum": [
+              "new",
+              "existing_retained",
+              "blocked",
+              "candidate_tbd"
+            ],
+            "default": "new"
+          }
+        }
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sizing_key": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "verified_existing",
+                    "design_proposed",
+                    "site_pending"
+                  ]
+                },
+                "issue": {
+                  "type": "string"
+                },
+                "fallback_note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "pending_risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array"
+    },
+    "issues": {
+      "type": "array"
+    },
+    "rules": {
+      "type": "object"
+    },
+    "sizing_basis": {
+      "type": "object",
+      "properties": {
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "room_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "input_sha256",
+        "room_ids"
+      ]
+    },
+    "criteria_overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "objects",
+          "reason",
+          "residual_deviation",
+          "reviewer"
+        ]
+      }
+    },
+    "uncertain_site_elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "geometry",
+          "description",
+          "issue"
+        ]
+      }
+    },
+    "key_nodes": {
+      "type": "array"
+    }
+  }
+}
